@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  frontend:
+    name: Frontend Check
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend/trip-planner-fe
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/trip-planner-fe/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run Pact consumer tests
+        run: npm run test:pact
+
+      # The backend verifies the committed contract, so it must match what the consumer tests just wrote.
+      - name: Check contract is committed
+        run: git diff --exit-code -- ../../pacts
+
+      - name: Build frontend
+        run: npm run build
+
+  backend:
+    name: Backend Check
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: tripplanner
+          POSTGRES_USER: tripplanner
+          POSTGRES_PASSWORD: tripplanner
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tripplanner -d tripplanner"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    # No SPRING_DATASOURCE_* env vars: application.properties already defaults to this database,
+    # and env vars would override the H2 settings that @ActiveProfiles("test") tests rely on.
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build and test backend
+        run: ./gradlew clean build --no-daemon

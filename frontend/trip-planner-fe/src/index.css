@@ -1,0 +1,347 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Geist Variable", sans-serif;
+  --font-heading: "Geist Variable", sans-serif;
+
+  /* Brand palette. Use these (bg-brand-teal, text-brand-ink/70, ...)
+     instead of hex values in classes. */
+  --color-brand-teal: #004643;
+  --color-brand-teal-hover: #003534;
+  --color-brand-deep: #001e1d;
+  --color-brand-ink: #0f3433;
+  --color-brand-mint: #abd1c6;
+  --color-brand-yellow: #f9bc60;
+  --color-brand-white: #fffffe;
+  --color-brand-surface: #e8e4e6;
+  /* Coral is for fills and accents. Its text is too faint on light
+     backgrounds (3.5:1), so text uses danger (4.6:1 or better on
+     white, mint and surface). */
+  --color-brand-coral: #e16162;
+  --color-brand-danger: #962f30;
+
+  /* Motion: shared easing, also available as the ease-out-expo utility. */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  font-family: "Geist Variable", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /*
+   * shadcn mapping
+   */
+
+  --background: #abd1c6;
+  --foreground: #fffffe;
+
+  --card: #e8e4e6;
+  --card-foreground: #001e1d;
+
+  --popover: #fffffe;
+  --popover-foreground: #001e1d;
+
+  --primary: #f9bc60;
+  --primary-foreground: #001e1d;
+
+  --secondary: #abd1c6;
+  --secondary-foreground: #001e1d;
+
+  --muted: #abd1c6;
+  --muted-foreground: #0f3433;
+
+  --accent: #f9bc60;
+  --accent-foreground: #001e1d;
+
+  --destructive: #e16162;
+  --destructive-foreground: #fffffe;
+
+  --border: rgb(171 209 198 / 0.45);
+  --input: rgb(171 209 198 / 0.65);
+  --ring: #f9bc60;
+
+  --radius: 1rem;
+
+  --chart-1: #f9bc60;
+  --chart-2: #abd1c6;
+  --chart-3: #e16162;
+  --chart-4: #004643;
+  --chart-5: #001e1d;
+
+  --sidebar: #001e1d;
+  --sidebar-foreground: #fffffe;
+  --sidebar-primary: #f9bc60;
+  --sidebar-primary-foreground: #001e1d;
+  --sidebar-accent: #abd1c6;
+  --sidebar-accent-foreground: #001e1d;
+  --sidebar-border: rgb(171 209 198 / 0.35);
+  --sidebar-ring: #f9bc60;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply font-sans;
+    width: 100%;
+    min-width: 320px;
+    background: #004643;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Geist Variable", sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+::selection {
+  background: #f9bc60;
+  color: #001e1d;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: #abd1c6;
+}
+
+/*
+ * Motion system. Pages fade/rise in on mount, `.stagger` children cascade,
+ * `.fade-swap` is for keyed content swaps (tabs, filters). The easing token
+ * lives in @theme above.
+ */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fade-swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes fade-in-only {
+  from {
+    opacity: 0;
+  }
+}
+
+/* An item just added (e.g. by the AI planner): a warm yellow glow that fades
+   out. Yellow, not mint, so it stands out against the mint page. */
+@keyframes just-added {
+  0%,
+  35% {
+    background-color: color-mix(in oklab, var(--color-brand-yellow) 28%, var(--color-brand-white));
+    box-shadow: 0 0 0 3px var(--color-brand-yellow);
+  }
+}
+
+/*
+ * These run on every navigation and list render, so they stay short (Emil
+ * Kowalski's guidance: everyday UI under 300ms, a 30-80ms stagger).
+ */
+@layer utilities {
+  .page-enter {
+    animation: rise-in 240ms var(--ease-out-expo) backwards;
+  }
+
+  .fade-swap {
+    animation: fade-swap 200ms var(--ease-out-expo) backwards;
+  }
+
+  .stagger > * {
+    animation: rise-in 280ms var(--ease-out-expo) backwards;
+  }
+
+  /* ponytail: the stagger caps at 6 items, swap to sibling-index() once Firefox ships it */
+  .stagger > :nth-child(2) { animation-delay: 40ms; }
+  .stagger > :nth-child(3) { animation-delay: 80ms; }
+  .stagger > :nth-child(4) { animation-delay: 120ms; }
+  .stagger > :nth-child(5) { animation-delay: 160ms; }
+  .stagger > :nth-child(6) { animation-delay: 200ms; }
+  .stagger > :nth-child(n + 7) { animation-delay: 220ms; }
+
+  .just-added {
+    animation:
+      just-added 2200ms var(--ease-out-expo),
+      rise-in 280ms var(--ease-out-expo) backwards;
+  }
+}
+
+/* Trip card photo -> trip header photo (see utils/open-trip.ts). */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+@layer utilities {
+  .hero-zoom {
+    animation: hero-zoom 9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+::view-transition-group(trip-hero) {
+  animation-duration: 650ms;
+  animation-timing-function: var(--ease-out-expo);
+  border-radius: 2rem;
+  overflow: clip;
+}
+
+::view-transition-old(trip-hero),
+::view-transition-new(trip-hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+}
+
+/*
+ * Reduced motion means less movement, not no feedback: fades and colour
+ * changes stay (they show what changed), anything that travels, zooms or
+ * slides goes.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .stagger > *,
+  .fade-swap {
+    animation-name: fade-in-only;
+    animation-delay: 0ms;
+  }
+
+  .just-added {
+    animation: just-added 2200ms var(--ease-out-expo);
+  }
+
+  .hero-zoom {
+    animation: none;
+  }
+
+  /* Dialogs, menus and toasts (tw-animate): keep the fade, drop zoom and slide. */
+  .animate-in,
+  .animate-out {
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+  }
+
+  /* Transitions: colours and opacity still ease; movement and resizing snap. */
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color, outline-color,
+      text-decoration-color, fill, stroke, opacity, box-shadow !important;
+    scroll-behavior: auto !important;
+  }
+}
